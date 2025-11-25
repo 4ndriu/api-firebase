@@ -1,0 +1,233 @@
+/* styles.css
+   Estilos para el proyecto Firebase (registro, login, home, original, logout)
+   Basado en la estructura descrita en tu guía. */
+
+/* Reset ligero */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.4;
+  padding: 24px;
+}
+
+/* Contenedor principal donde renderizas todo */
+#app {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 20px;
+}
+
+/* MENÚ */
+#menu {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+#menu nav {
+  display: inline-flex;
+  gap: 8px;
+  background: rgba(17,24,39,0.04);
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 1px 0 rgba(16,24,40,0.03);
+}
+#menu button {
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f172a;
+  transition: background .15s, transform .06s;
+}
+#menu button:hover { background: rgba(15,23,42,0.06); transform: translateY(-1px); }
+#menu button:active { transform: translateY(0); }
+
+/* Formularios (registro, login, original form) */
+form, .form, #app > div > div { /* fallback selectors in case forms are rendered as divs */
+  display: block;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0 14px 0;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow .12s, border-color .12s;
+}
+input:focus, textarea:focus {
+  border-color: #7c93ff;
+  box-shadow: 0 6px 18px rgba(124,147,255,0.08);
+}
+
+/* Botones globales */
+button, .btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+button#btnRegistro,
+button#btnLogin,
+button[type="submit"],
+.btn-primary {
+  background: linear-gradient(90deg,#4f46e5,#7c93ff);
+  color: white;
+  box-shadow: 0 6px 18px rgba(79,70,229,0.12);
+}
+button.secondary, .btn-secondary {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  color: #0f172a;
+}
+button:active { transform: translateY(1px); }
+
+/* Mensajes de carga / error */
+.loading {
+  text-align: center;
+  padding: 40px 10px;
+  font-weight: 600;
+  color: #374151;
+}
+.error {
+  color: #b91c1c;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+/* Cards de proyectos en home */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.app-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(17,24,39,0.04);
+  border: 1px solid rgba(15,23,42,0.03);
+  transition: transform .13s, box-shadow .13s;
+}
+.app-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(17,24,39,0.06);
+}
+.app-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: #f3f4f6;
+}
+.app-info {
+  flex: 1;
+}
+/* Títulos y texto dentro de card */
+.app-info h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+.app-info p {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.app-info a {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Pre formateado usado en mostrarOriginal */
+pre {
+  background: #0f172a;
+  color: #e6eef8;
+  padding: 12px;
+  border-radius: 10px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+/* Contenedor del formulario de 'original' (inputs + pre + boton) */
+form > p {
+  font-weight: 600;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+/* Estilos para el contenedor del "Guardar en Firebase" */
+button[onclick], .guardar-firebase {
+  margin-top: 10px;
+}
+
+/* Página de logout (centrado) */
+.logout-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Responsividad - ajustes */
+@media (max-width: 720px) {
+  body { padding: 12px; }
+  .app-card { flex-direction: row; gap: 10px; }
+  .app-card img { width: 56px; height: 56px; }
+  #menu nav { padding: 6px; gap: 6px; }
+}
+
+/* Pequeños detalles visuales */
+a { color: #374151; }
+a:hover { color: #1f2937; text-decoration: underline; }
+
+/* Utility classes */
+.center { text-align: center; }
+.muted { color: #6b7280; font-size: 14px; }
+
+/* Si quieres un tema oscuro rápido (opcional) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-theme='dark'] body {
+  background: linear-gradient(180deg,#0b1220,#071023);
+  color: #e6eef8;
+}
+:root[data-theme='dark'] .app-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: none;
+}
